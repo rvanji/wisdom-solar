@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  /* Green & White Theme Colors */
+  --theme-a-bg: #ffffff; /* White background - LIGHT THEME */
+  --theme-a-text: #111827; /* Dark gray text */
+  --theme-a-primary: #0d9488; /* Teal green (Wisdom color) */
+  --theme-a-secondary: #059669; /* Darker green accent */
+
+  --theme-b-bg: #0f172a; /* Dark blue-gray background - DARK THEME */
+  --theme-b-text: #f8fafc; /* Light text */
+  --theme-b-primary: #0d9488; /* Teal green */
+  --theme-b-secondary: #f59e0b; /* Gold (Solar color - for accents only) */
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  /* Light Theme (Odd sections) */
+  .theme-a {
+    @apply bg-white text-gray-900;
+  }
+
+  /* Dark Theme (Even sections) */
+  .theme-b {
+    @apply bg-slate-900 text-slate-100;
+  }
+
+  /* Button with green theme */
+  .btn-primary {
+    @apply px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105
+           bg-gradient-to-r from-teal-500 to-teal-600 text-white 
+           hover:from-teal-600 hover:to-teal-700 hover:shadow-lg hover:shadow-teal-500/30;
+  }
+
+  .btn-secondary {
+    @apply px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105
+           border-2 border-teal-500 text-teal-600 
+           hover:bg-teal-50 hover:border-teal-600;
+  }
+
+  /* Section padding */
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-12 lg:py-20;
+  }
+
+  /* Text utilities for dark/light themes */
+  .text-theme-primary {
+    @apply text-teal-600;
+  }
+
+  .text-theme-secondary {
+    @apply text-teal-500;
+  }
+
+  /* Card styles for both themes */
+  .card {
+    @apply rounded-xl border border-gray-200 bg-white p-6;
+  }
+
+  .card-dark {
+    @apply rounded-xl border border-slate-700 bg-slate-800/50 p-6;
+  }
+}
+
+@layer utilities {
+  /* Gradient text utilities */
+  .text-gradient-green {
+    @apply bg-gradient-to-r from-teal-600 to-teal-500 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-logo {
+    @apply bg-gradient-to-r from-teal-600 to-amber-500 bg-clip-text text-transparent;
+  }
+}
