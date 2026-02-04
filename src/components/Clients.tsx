@@ -8,7 +8,7 @@ export default function ClientsSection() {
   const clients = [
     {
       name: "Vision Care Optical Services",
-      logo: "/clients/client-1.jfif",
+      logo: "/clients/client-1.png",
       type: "Healthcare",
       icon: Building2,
     },
